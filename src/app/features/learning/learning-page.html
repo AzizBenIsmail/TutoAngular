@@ -1,0 +1,281 @@
+<article class="learning-page">
+  <a class="back-link" routerLink="/">← Tableau de bord</a>
+
+  <header class="learning-header">
+    <span class="level-number">Niveau {{ level().number }}</span>
+    <h1>{{ level().title }}</h1>
+    <p>{{ level().description }}</p>
+  </header>
+
+  <section class="learning-layout">
+    <aside class="lesson-nav" aria-label="Sections de la leçon">
+      <span>Sur cette page</span>
+      <a href="#concept">Concept</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#example">Example</a>
+      <a href="#code">Code source</a>
+      <a href="#flow">Flux d’exécution</a>
+      <a href="#mistakes">Bonnes pratiques</a>
+      <a href="#quiz">Contrôle des connaissances</a>
+    </aside>
+
+    <div class="lesson-content">
+      <section id="concept" class="lesson-section">
+        <div class="section-heading">
+          <span>01</span>
+          <div>
+            <p>Explication du concept</p>
+            <h2>Comprendre {{ level().title }}</h2>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <article class="info-card primary">
+            <span class="card-label">Objectif pédagogique</span>
+            <p>{{ level().objective }}</p>
+          </article>
+          <article class="info-card">
+            <span class="card-label">Qu’est-ce que c’est ?</span>
+            <p>{{ level().concept }}</p>
+          </article>
+          <article class="info-card">
+            <span class="card-label">Pourquoi Angular le propose-t-il ?</span>
+            <p>{{ level().why }}</p>
+          </article>
+        </div>
+
+        <div class="comparison-grid">
+          <article>
+            <h3>Avantages</h3>
+            <ul>
+              @for (item of level().advantages; track item) {
+                <li><span>✓</span>{{ item }}</li>
+              }
+            </ul>
+          </article>
+          <article>
+            <h3>Limites</h3>
+            <ul>
+              @for (item of level().limitations; track item) {
+                <li><span>!</span>{{ item }}</li>
+              }
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="architecture" class="lesson-section">
+        <div class="section-heading">
+          <span>02</span>
+          <div>
+            <p>Architecture</p>
+            <h2>Comment les éléments communiquent</h2>
+          </div>
+        </div>
+
+        <div class="architecture-card">
+          <div class="file-list">
+            @for (file of level().architectureFiles; track file; let index = $index) {
+              <div class="file-node">
+                <span>{{ index + 1 }}</span>
+                <code>{{ file }}</code>
+              </div>
+            }
+          </div>
+          <div class="communication">
+            <span class="card-label">Flux de communication</span>
+            <p>{{ level().communication }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="example" class="lesson-section">
+        <div class="section-heading">
+          <span>03</span>
+          <div>
+            <p>Pratique interactive</p>
+            <h2>{{ level().exampleTitle }}</h2>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-copy">
+            <span class="card-label">Exemple en direct</span>
+            <p>{{ level().exampleDescription }}</p>
+
+            @switch (levelSlug()) {
+              @case ('angular-fundamentals') {
+                <div class="counter-demo">
+                  <button type="button" (click)="runExample()">Incrémenter le compteur</button>
+                  <strong>{{ exampleValue() }}</strong>
+                </div>
+              }
+              @case ('core-concepts') {
+                <button type="button" (click)="runExample()">Afficher ou masquer l’aide</button>
+                @if (exampleActive()) {
+                  <p class="result-panel">Les services, directives et pipes Angular ont des responsabilités ciblées.</p>
+                }
+              }
+              @case ('signals-rxjs') {
+                <label class="number-demo">
+                  Quantité
+                  <input type="number" min="0" [value]="exampleValue()" (input)="exampleValue.set(+$any($event.target).value)" />
+                </label>
+                <strong class="total-result">Total : {{ exampleValue() * 25 }} €</strong>
+              }
+              @case ('routing') {
+                <div class="route-demo">
+                  <span>/learning/routing</span>
+                  <strong>Composant routé actif</strong>
+                </div>
+              }
+              @case ('forms') {
+                <label class="form-demo">
+                  Nom
+                  <input [value]="formName()" (input)="formName.set($any($event.target).value)" />
+                </label>
+                @if (formName().trim().length >= 3) {
+                  <p class="valid-result">✓ Nom valide</p>
+                } @else {
+                  <p class="invalid-result">Saisissez au moins 3 caractères.</p>
+                }
+              }
+              @case ('http-apis') {
+                <button type="button" [disabled]="httpLoading()" (click)="runExample()">
+                  {{ httpLoading() ? 'Chargement des données...' : 'Charger les données API' }}
+                </button>
+                @if (!httpLoading() && exampleValue() > 0) {
+                  <p class="result-panel">Données chargées avec succès.</p>
+                }
+              }
+              @case ('advanced-angular') {
+                <div class="checklist">
+                  <span>✓ API navigateur protégées</span>
+                  <span>✓ Routes serveur déclarées</span>
+                  <button type="button" (click)="runExample()">Revérifier la compatibilité</button>
+                </div>
+              }
+            }
+
+            <button class="reset-button" type="button" (click)="resetExample()">Réinitialiser l’exemple</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="lesson-section">
+        <div class="section-heading">
+          <span>04</span>
+          <div>
+            <p>Explorateur de code source</p>
+            <h2>Implémentation réelle</h2>
+          </div>
+        </div>
+
+        <div class="code-grid">
+          <article class="code-card">
+            <header><span>TypeScript</span><code>component.ts</code></header>
+            <pre><code>{{ level().codeTs }}</code></pre>
+          </article>
+          <article class="code-card">
+            <header><span>HTML</span><code>component.html</code></header>
+            <pre><code>{{ level().codeHtml }}</code></pre>
+          </article>
+          <article class="code-card">
+            <header><span>CSS</span><code>component.css</code></header>
+            <pre><code>{{ level().codeCss }}</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="flow" class="lesson-section">
+        <div class="section-heading">
+          <span>05</span>
+          <div>
+            <p>Flux d’exécution</p>
+            <h2>Ce qui se passe étape par étape</h2>
+          </div>
+        </div>
+
+        <ol class="flow-list">
+          @for (step of level().flow; track step; let index = $index) {
+            <li>
+              <span>{{ index + 1 }}</span>
+              <p>{{ step }}</p>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section id="mistakes" class="lesson-section">
+        <div class="section-heading">
+          <span>06</span>
+          <div>
+            <p>Liste de contrôle qualité</p>
+            <h2>Erreurs courantes et bonnes pratiques</h2>
+          </div>
+        </div>
+
+        <div class="quality-grid">
+          <article>
+            <h3>Erreurs courantes</h3>
+            <ul>
+              @for (mistake of level().mistakes; track mistake) {
+                <li>{{ mistake }}</li>
+              }
+            </ul>
+          </article>
+          <article>
+            <h3>Pratiques professionnelles</h3>
+            <ul>
+              @for (practice of level().practices; track practice) {
+                <li>{{ practice }}</li>
+              }
+            </ul>
+          </article>
+        </div>
+
+        <div class="topic-list">
+          <span>Sujets abordés dans ce niveau</span>
+          @for (topic of level().topics; track topic) {
+            <code>{{ topic }}</code>
+          }
+        </div>
+      </section>
+
+      <section id="quiz" class="lesson-section quiz-section">
+        <div class="section-heading">
+          <span>07</span>
+          <div>
+            <p>Contrôle des connaissances</p>
+            <h2>Testez votre compréhension</h2>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <h3>{{ level().quiz.question }}</h3>
+          <div class="quiz-options">
+            @for (option of level().quiz.options; track option; let index = $index) {
+              <label [class.selected]="selectedAnswer() === index">
+                <input
+                  type="radio"
+                  name="quiz"
+                  [checked]="selectedAnswer() === index"
+                  (change)="selectAnswer(index)"
+                />
+                <span>{{ option }}</span>
+              </label>
+            }
+          </div>
+
+          <button type="button" [disabled]="selectedAnswer() === null" (click)="submitQuiz()">Vérifier la réponse</button>
+
+          @if (quizIsCorrect() === true) {
+            <p class="quiz-result correct">✓ Correct — {{ level().quiz.explanation }}</p>
+          } @else if (quizIsCorrect() === false) {
+            <p class="quiz-result incorrect">Pas tout à fait — {{ level().quiz.explanation }}</p>
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,69 @@
+<section class="dashboard">
+  <div class="eyebrow">Plateforme d’apprentissage Angular</div>
+  <header class="hero">
+    <div>
+      <h1>Poursuivez votre parcours Angular</h1>
+      <p>Apprenez avec de vrais composants, des explications guidées et des exemples interactifs.</p>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    @for (stat of stats(); track stat.label) {
+      <article class="stat-card">
+        <span>{{ stat.label }}</span>
+        <strong>{{ stat.value }}</strong>
+        <small>{{ stat.detail }}</small>
+      </article>
+    }
+  </div>
+
+  <div class="learning-grid">
+    <section class="panel current-module">
+      <div class="panel-heading">
+        <div>
+          <span class="panel-kicker">Continuer l’apprentissage</span>
+          <h2>Fondamentaux Angular</h2>
+        </div>
+        <span class="level-badge">Niveau 1</span>
+      </div>
+
+      <div class="module-progress">
+        <div class="module-progress-head">
+          <span>Progression du cours</span>
+          <strong>12%</strong>
+        </div>
+        <div class="module-track"><span></span></div>
+      </div>
+
+      <ol class="module-list">
+        <li class="complete">
+          <span class="step">✓</span>
+          <div><strong>Introduction à Angular</strong><small>Concepts et architecture</small></div>
+        </li>
+        <li class="active" routerLink="/learning/angular-fundamentals">
+          <span class="step">2</span>
+          <div><strong>Composants autonomes</strong><small>Fichiers, métadonnées et modèles</small></div>
+          <span class="current-tag">Actuel</span>
+        </li>
+        <li>
+          <span class="step">3</span>
+          <div><strong>Modèles et flux de contrôle</strong><small>Liaisons et contrôle moderne</small></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel architecture">
+      <span class="panel-kicker">Application réelle</span>
+      <h2>Explorateur d’architecture</h2>
+      <p>Visualisez l’architecture réelle et explorez le code de l’application.</p>
+      <div class="architecture-preview" aria-label="Aperçu de l’architecture de l’application">
+        <div class="root-node">App</div>
+        <div class="branch">
+          <span>Core</span>
+          <span>Shared</span>
+          <span>Features</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

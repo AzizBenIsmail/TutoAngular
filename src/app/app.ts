@@ -1,14 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { AppShell } from './core/layouts/app-shell/app-shell';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [AppShell],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('tuto-angular');
-  nom = signal('react');
-  
-}
+export class App {}

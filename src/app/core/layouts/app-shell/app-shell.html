@@ -1,0 +1,73 @@
+<div class="app-shell" [class.sidebar-open]="sidebarOpen()">
+  @if (sidebarOpen()) {
+    <button class="sidebar-backdrop" type="button" aria-label="Fermer la navigation" (click)="closeSidebar()"></button>
+  }
+
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" (click)="closeSidebar()">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>
+        <strong>Angular Academy</strong>
+        <small>Apprentissage interactif</small>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Navigation principale">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">
+        <span aria-hidden="true">⌂</span> Tableau de bord
+      </a>
+      <p class="nav-label">Parcours d’apprentissage</p>
+      <a class="nav-item" routerLink="/learning/angular-fundamentals" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">1</span> Fondamentaux Angular</a>
+      <a class="nav-item" routerLink="/learning/core-concepts" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">2</span> Concepts essentiels</a>
+      <a class="nav-item" routerLink="/learning/signals-rxjs" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">3</span> Signals et RxJS</a>
+      <a class="nav-item" routerLink="/learning/routing" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">4</span> Routage</a>
+      <a class="nav-item" routerLink="/learning/forms" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">5</span> Formulaires</a>
+      <a class="nav-item" routerLink="/learning/http-apis" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">6</span> HTTP et API</a>
+      <a class="nav-item" routerLink="/learning/advanced-angular" routerLinkActive="active" (click)="closeSidebar()"><span aria-hidden="true">7</span> Angular avancé</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="level-row">
+        <span>Niveau actuel</span>
+        <strong>Fondamentaux</strong>
+      </div>
+      <div class="progress-track" aria-label="Progression d’apprentissage : 12 pour cent">
+        <span></span>
+      </div>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <button class="menu-button" type="button" aria-label="Afficher la navigation" (click)="toggleSidebar()">☰</button>
+
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Rechercher un sujet..."
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+        />
+        <kbd>Ctrl K</kbd>
+      </label>
+
+      <div class="topbar-actions">
+        <button class="theme-button" type="button" (click)="toggleTheme()" [attr.aria-label]="themeService.theme() === 'light' ? 'Passer au thème sombre' : 'Passer au thème clair'">
+          {{ themeService.theme() === 'light' ? '◐' : '☀' }}
+        </button>
+        <div class="profile" aria-label="Profil de l’apprenant">
+          <span>AM</span>
+          <div>
+            <strong>Apprenant Angular</strong>
+            <small>Niveau 1</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </section>
+</div>
